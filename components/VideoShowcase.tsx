@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { getAssetPath } from "@/lib/utils";
 import { Play, X, PlayCircle, Eye } from "lucide-react";
@@ -9,77 +9,90 @@ import { videoShowcaseData } from "@/lib/data/video";
 export default function VideoShowcase() {
     const [isOpen, setIsOpen] = useState(false);
 
+    useEffect(() => {
+        if (!isOpen) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setIsOpen(false);
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isOpen]);
+
     return (
-        <section className="py-12 md:py-24 bg-white">
+        <section className="py-16 md:py-24 bg-white">
             <div className="container mx-auto px-4">
                 <div className="max-w-6xl mx-auto">
                     <div className="flex flex-col lg:flex-row items-center gap-10 md:gap-16">
-                        {/* Video Thumbnail Section */}
+                        {/* Video Thumbnail */}
                         <div className="w-full lg:w-3/5">
-                            <div className="relative group cursor-pointer" onClick={() => setIsOpen(true)}>
-                                <div className="absolute -inset-2 md:-inset-4 bg-gradient-to-br from-primary-600 to-primary-400 rounded-2xl md:rounded-[3rem] opacity-20 blur-2xl transition-all group-hover:opacity-30"></div>
-                                <div className="relative rounded-2xl md:rounded-[2.5rem] overflow-hidden shadow-2xl h-[220px] md:h-[450px]">
+                            <button
+                                type="button"
+                                onClick={() => setIsOpen(true)}
+                                aria-label={`Putar video: ${videoShowcaseData.videoTitle}`}
+                                className="relative group w-full text-left block rounded-2xl md:rounded-3xl focus-visible:ring-2 focus-visible:ring-primary-600"
+                            >
+                                <div className="relative rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl h-[240px] sm:h-[340px] md:h-[440px]">
                                     <Image
                                         src={getAssetPath(videoShowcaseData.thumbnail.image)}
                                         alt={videoShowcaseData.thumbnail.alt}
                                         fill
-                                        className="object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-75"
+                                        className="object-cover transition-transform duration-500 group-hover:scale-105 brightness-75"
                                         sizes="(max-width: 1024px) 100vw, 60vw"
                                     />
 
                                     {/* Play Button */}
                                     <div className="absolute inset-0 flex items-center justify-center">
-                                        <div className="w-16 h-16 md:w-24 md:h-24 bg-white/95 backdrop-blur-md rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all duration-500 relative">
-                                            <div className="absolute inset-0 bg-white rounded-full animate-ping opacity-20"></div>
-                                            <Play className="w-6 h-6 md:w-8 md:h-8 text-primary-700 fill-current ml-1" />
-                                        </div>
+                                        <span className="w-16 h-16 md:w-20 md:h-20 bg-white/95 rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                            <Play className="w-7 h-7 md:w-8 md:h-8 text-primary-700 fill-current ml-1" aria-hidden="true" />
+                                        </span>
                                     </div>
 
                                     {/* Bottom Overlay Info */}
-                                    <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8 bg-gradient-to-t from-black/80 to-transparent">
+                                    <div className="absolute bottom-0 left-0 right-0 p-4 md:p-7 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
                                         <div className="flex items-center gap-3 md:gap-4 text-white">
-                                            <div className="p-2 md:p-3 bg-primary-600 rounded-xl md:rounded-2xl">
-                                                <PlayCircle className="w-5 h-5 md:w-6 md:h-6" />
+                                            <div className="p-2.5 bg-primary-600 rounded-xl shrink-0">
+                                                <PlayCircle className="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
                                             </div>
                                             <div>
-                                                <p className="text-[10px] font-black tracking-widest uppercase opacity-70">{videoShowcaseData.callToAction}</p>
-                                                <h3 className="text-sm md:text-xl font-black uppercase tracking-tight">{videoShowcaseData.videoTitle}</h3>
+                                                <p className="text-xs font-semibold text-primary-200">{videoShowcaseData.callToAction}</p>
+                                                <h3 className="text-base md:text-xl font-bold tracking-tight">{videoShowcaseData.videoTitle}</h3>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Viewing Count Badge */}
-                                <div className="absolute top-4 left-4 md:top-6 md:left-6 px-3 py-1.5 md:px-4 md:py-2 bg-black/40 backdrop-blur-md rounded-full text-white text-[10px] md:text-xs font-black flex items-center gap-2 border border-white/20 uppercase tracking-wider">
-                                    <Eye className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                                    {videoShowcaseData.viewsText}
+                                <div className="absolute top-4 left-4 md:top-5 md:left-5 px-3.5 py-1.5 bg-black/55 backdrop-blur-md rounded-full text-white text-xs font-semibold flex items-center gap-2 border border-white/20">
+                                    <Eye className="w-4 h-4" aria-hidden="true" />
+                                    <span>{videoShowcaseData.viewsText}</span>
                                 </div>
-                            </div>
+                            </button>
                         </div>
 
                         {/* Text Section */}
                         <div className="w-full lg:w-2/5">
-                            <h2 className="text-2xl md:text-5xl font-black text-primary-900 mb-4 md:mb-8 leading-tight uppercase tracking-tight">
+                            <h2 className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-primary-900 mb-4 md:mb-6 leading-tight tracking-tight">
                                 {videoShowcaseData.title}
                             </h2>
-                            <p className="text-sm md:text-lg text-gray-700 leading-relaxed mb-6 md:mb-10 font-medium">
+                            <p className="text-sm md:text-lg text-slate-600 leading-relaxed mb-6 md:mb-8">
                                 {videoShowcaseData.description}
                             </p>
 
-                            <ul className="space-y-4 md:space-y-6 mb-8 md:mb-10">
+                            <ul className="space-y-3.5 md:space-y-4 mb-8">
                                 {videoShowcaseData.keyPoints.map((item, i) => (
-                                    <li key={i} className="flex items-center gap-3 md:gap-4 text-primary-800 font-black text-xs md:text-base uppercase tracking-tight">
-                                        <div className="w-5 h-5 md:w-6 md:h-6 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 text-[10px] md:text-xs font-black">
+                                    <li key={i} className="flex items-center gap-3 text-primary-900 font-semibold text-sm md:text-base">
+                                        <span className="w-6 h-6 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 text-xs font-bold shrink-0">
                                             {i + 1}
-                                        </div>
-                                        {item}
+                                        </span>
+                                        <span>{item}</span>
                                     </li>
                                 ))}
                             </ul>
 
                             <button
+                                type="button"
                                 onClick={() => setIsOpen(true)}
-                                className="w-full md:w-auto px-8 py-4 md:px-10 md:py-5 bg-gradient-to-r from-primary-700 to-primary-900 text-white font-black text-sm md:text-base rounded-xl md:rounded-2xl shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1 active:scale-95 uppercase tracking-wider"
+                                className="w-full md:w-auto px-8 py-4 bg-primary-700 hover:bg-primary-800 text-white font-bold text-sm md:text-base rounded-xl shadow-lg hover:shadow-xl transition-all active:scale-[0.98] min-h-[48px]"
                             >
                                 {videoShowcaseData.buttonText}
                             </button>
@@ -88,35 +101,44 @@ export default function VideoShowcase() {
                 </div>
             </div>
 
-            {/* Video Modal Placeholder */}
+            {/* Video Modal */}
             {isOpen && (
-                <div className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
+                <div
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={videoShowcaseData.modal.title}
+                    className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+                    onClick={() => setIsOpen(false)}
+                >
                     <button
+                        type="button"
                         onClick={() => setIsOpen(false)}
-                        className="absolute top-4 right-4 md:top-8 md:right-8 text-white hover:rotate-90 transition-transform duration-300"
+                        aria-label="Tutup modal video"
+                        className="absolute top-4 right-4 md:top-8 md:right-8 text-white hover:bg-white/10 p-2 rounded-full transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                     >
-                        <X className="w-10 h-10 md:w-12 md:h-12" />
+                        <X className="w-8 h-8" aria-hidden="true" />
                     </button>
-                    <div className="w-full max-w-5xl aspect-video bg-white/10 rounded-2xl md:rounded-[2.5rem] flex flex-col items-center justify-center text-white border-2 border-white/20 overflow-hidden relative">
-                        <div className="text-center p-8 md:p-12">
-                            <div className="w-16 h-16 md:w-24 md:h-24 bg-primary-600 rounded-full flex items-center justify-center mb-4 md:mb-6 mx-auto">
-                                <Play className="w-8 h-8 md:w-10 md:h-10 fill-current" />
+                    <div
+                        className="w-full max-w-4xl aspect-video bg-primary-950 rounded-2xl md:rounded-3xl flex flex-col items-center justify-center text-white border border-white/20 overflow-hidden relative p-6"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="text-center max-w-md">
+                            <div className="w-16 h-16 md:w-20 md:h-20 bg-primary-600 rounded-full flex items-center justify-center mb-5 mx-auto">
+                                <Play className="w-8 h-8 fill-current ml-1" aria-hidden="true" />
                             </div>
-                            <h3 className="text-xl md:text-3xl font-black mb-2 md:mb-4 uppercase tracking-tight">{videoShowcaseData.modal.title}</h3>
-                            <p className="text-white/60 text-sm md:text-xl max-w-md mx-auto font-medium">
+                            <h3 className="text-xl md:text-3xl font-extrabold mb-3 tracking-tight">
+                                {videoShowcaseData.modal.title}
+                            </h3>
+                            <p className="text-white/75 text-sm md:text-base mb-6">
                                 {videoShowcaseData.modal.description}
                             </p>
                             <button
+                                type="button"
                                 onClick={() => setIsOpen(false)}
-                                className="mt-6 md:mt-8 px-6 py-2 md:px-8 md:py-3 bg-white text-black font-black text-xs md:text-base rounded-full uppercase tracking-wider"
+                                className="px-7 py-3 bg-white text-slate-900 font-bold text-sm rounded-full hover:bg-cream-50 transition-colors min-h-[44px]"
                             >
                                 {videoShowcaseData.modal.closeButton}
                             </button>
-                        </div>
-
-                        {/* Simulated Loading Bar */}
-                        <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
-                            <div className="h-full bg-primary-500 w-1/3"></div>
                         </div>
                     </div>
                 </div>

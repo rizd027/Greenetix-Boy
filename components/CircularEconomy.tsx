@@ -167,10 +167,13 @@ export default function CircularEconomy() {
                                     return (
                                         <button
                                             key={step.id}
+                                            type="button"
+                                            aria-label={`Tahap ${step.id}: ${step.name}`}
+                                            aria-pressed={isActive}
                                             onMouseEnter={() => setHoveredStep(step)}
                                             onMouseLeave={() => setHoveredStep(null)}
                                             onClick={() => setActiveStep(step)}
-                                            className="absolute z-20 transition-all duration-500 group [--radius:120px] md:[--radius:172px]"
+                                            className="absolute z-20 transition-all duration-300 group [--radius:120px] md:[--radius:172px]"
                                             style={{
                                                 transform: `rotate(${step.angle - 90}deg) translate(var(--radius)) rotate(${-(step.angle - 90)}deg)`,
                                                 left: 'calc(50% - var(--icon-offset))',

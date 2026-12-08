@@ -43,7 +43,7 @@ export default function Team() {
                 <div className="max-w-4xl mx-auto mb-16 rounded-3xl overflow-hidden shadow-2xl">
                     <div className="relative w-full aspect-[4/3] md:h-[600px]">
                         <Image
-                            src={getAssetPath("/team-bersama.png")}
+                            src={getAssetPath("/dokumentasi/team-bersama.png")}
                             alt="Tim Greenetix Indonesia"
                             fill
                             className="object-contain md:object-cover bg-white"

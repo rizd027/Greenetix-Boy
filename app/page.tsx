@@ -34,7 +34,7 @@ export default function Home() {
     return (
         <ClientWrapper>
             <Navbar />
-            <main className="min-h-screen bg-gradient-to-b from-cream-50 via-white to-cream-100">
+            <main id="main-content" className="min-h-screen bg-gradient-to-b from-cream-50 via-white to-cream-100">
                 <Hero images={heroImages} />
                 <BlogSection />
                 <CircularEconomy />

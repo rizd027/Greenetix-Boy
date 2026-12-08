@@ -85,9 +85,9 @@ export default function Stats() {
 
     return (
         <section
-            id="impact"
+            id="stats"
             ref={sectionRef}
-            className="py-10 md:py-20 bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 text-white relative overflow-hidden"
+            className="py-12 md:py-20 bg-gradient-to-br from-primary-700 via-primary-800 to-primary-900 text-white relative overflow-hidden"
         >
             {/* Decorative background */}
             <div className="absolute inset-0 opacity-10 hidden md:block">

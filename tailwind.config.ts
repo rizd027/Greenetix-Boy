@@ -8,6 +8,10 @@ const config: Config = {
     ],
     theme: {
         extend: {
+            fontFamily: {
+                sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+                display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+            },
             colors: {
                 primary: {
                     50: '#f0f9f4',
@@ -20,6 +24,7 @@ const config: Config = {
                     700: '#1d6142',
                     800: '#194d36',
                     900: '#16402d',
+                    950: '#0c291c',
                 },
                 cream: {
                     50: '#fefef9',

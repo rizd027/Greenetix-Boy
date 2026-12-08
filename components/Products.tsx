@@ -2,122 +2,122 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { getAssetPath } from '@/lib/utils';
+import { getAssetPath } from "@/lib/utils";
 import { Check, ChevronDown } from "lucide-react";
 import { productsData } from "@/lib/data/products";
-
-interface Product {
-    id: string;
-    name: string;
-    tagline: string;
-    description: string;
-    benefits: string[];
-    color: string;
-    image: string;
-}
 
 export default function Products() {
     const [expandedId, setExpandedId] = useState<string | null>(null);
 
     return (
-        <section id="products" className="py-8 md:py-12 bg-white relative overflow-hidden">
+        <section id="products" className="py-16 md:py-24 bg-white relative overflow-hidden">
             <div className="container mx-auto px-4 relative z-10">
-                <div className="text-center mb-6 md:mb-10">
-                    <h2 className="text-2xl md:text-5xl font-black text-primary-800 mb-1.5 md:mb-3 uppercase tracking-tight">
+                <div className="text-center mb-10 md:mb-14">
+                    <h2 className="text-3xl md:text-5xl font-extrabold text-primary-900 mb-3 tracking-tight">
                         {productsData.title}
                     </h2>
-                    <p className="text-sm md:text-xl text-primary-600 max-w-2xl mx-auto font-medium">
+                    <p className="text-sm md:text-lg text-slate-600 max-w-2xl mx-auto">
                         {productsData.subtitle}
                     </p>
                 </div>
 
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-                    {productsData.items.map((product) => (
-                        <div
-                            key={product.id}
-                            className={`group bg-white rounded-[1.5rem] md:rounded-[2rem] border border-gray-100 shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col ${expandedId === product.id ? "ring-2 ring-primary-500" : ""
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+                    {productsData.items.map((product) => {
+                        const isExpanded = expandedId === product.id;
+                        return (
+                            <article
+                                key={product.id}
+                                className={`group bg-white rounded-2xl md:rounded-3xl border border-slate-100 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col ${
+                                    isExpanded ? "ring-2 ring-primary-600" : ""
                                 }`}
-                        >
-                            {/* Product Image Section */}
-                            <div className="relative h-48 md:h-64 overflow-hidden">
-                                <Image
-                                    src={getAssetPath(product.image)}
-                                    alt={product.name}
-                                    fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                />
-                                <div className={`absolute inset-0 bg-gradient-to-br ${product.color} opacity-20 transition-opacity duration-500 group-hover:opacity-40`}></div>
-                                <div className="absolute top-4 right-4 md:top-6 md:right-6">
-                                    <div className="bg-white/90 backdrop-blur-sm px-3 py-1 md:px-4 md:py-1 rounded-full text-[10px] md:text-xs font-black text-primary-800 shadow-lg uppercase tracking-tight">
-                                        {product.tagline}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="p-5 md:p-6 flex-1 flex flex-col">
-                                <h3 className="text-xl md:text-3xl font-black text-primary-800 mb-0.5 md:mb-1 uppercase tracking-tight">
-                                    {product.name}
-                                </h3>
-                                <p className="text-[11px] md:text-sm text-gray-600 mb-3 md:mb-4 line-clamp-2 italic font-medium">
-                                    "{product.tagline}"
-                                </p>
-                                <p className="text-xs md:text-lg text-gray-700 mb-4 md:mb-6 leading-relaxed font-medium">
-                                    {product.description}
-                                </p>
-
-                                <div className="space-y-1.5 md:space-y-2 mb-4 md:mb-6">
-                                    {product.benefits.map((benefit, i) => (
-                                        <div key={i} className="flex items-center gap-2 md:gap-3 text-[11px] md:text-sm text-gray-700 font-medium">
-                                            <div className={`w-4 h-4 md:w-5 md:h-5 rounded-full bg-gradient-to-br ${product.id === 'pupo' ? 'from-green-500 to-emerald-700' : product.id === 'lipobay' ? 'from-emerald-500 to-teal-700' : product.id === 'lf-oil' ? 'from-teal-500 to-cyan-700' : 'from-stone-600 to-stone-800'} flex items-center justify-center flex-shrink-0`}>
-                                                <Check size={10} className="text-white" strokeWidth={4} />
-                                            </div>
-                                            {benefit}
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <div className="mt-auto">
-                                    <button
-                                        onClick={() => setExpandedId(expandedId === product.id ? null : product.id)}
-                                        className={`w-full py-3 md:py-4 rounded-xl md:rounded-2xl font-black text-xs md:text-base transition-all duration-300 flex items-center justify-center gap-2 uppercase tracking-wider ${expandedId === product.id
-                                            ? "bg-gray-100 text-gray-800 hover:bg-gray-200"
-                                            : "bg-primary-600 text-white shadow-lg hover:shadow-xl transform hover:scale-[1.02] hover:bg-primary-700"
-                                            }`}
-                                    >
-                                        {expandedId === product.id ? "Tutup" : "Selengkapnya"}
-                                        <ChevronDown
-                                            size={expandedId === product.id ? 16 : 18}
-                                            className={`transition-transform duration-300 ${expandedId === product.id ? "rotate-180" : ""}`}
-                                        />
-                                    </button>
-                                </div>
-                            </div>
-
-                            {/* Expandable Content */}
-                            <div
-                                className={`overflow-hidden transition-all duration-500 ease-in-out ${expandedId === product.id ? "max-h-[500px] border-t border-gray-100" : "max-h-0"
-                                    }`}
                             >
-                                <div className="p-5 md:p-6 bg-gray-50/50">
-                                    <h4 className="font-black text-primary-800 mb-2 md:mb-3 uppercase tracking-wider text-[10px] md:text-sm">{productsData.technicalInfo.title}</h4>
-                                    <p className="text-gray-600 text-[11px] md:text-sm leading-relaxed mb-4 md:mb-6 font-medium">
-                                        {productsData.technicalInfo.description}
-                                    </p>
-                                    <div className="grid grid-cols-2 gap-3 md:gap-4">
-                                        <div className="bg-white p-3 md:p-4 rounded-xl border border-gray-100 shadow-sm text-center">
-                                            <p className="text-[9px] md:text-xs text-gray-500 mb-0.5 md:mb-1 font-bold">Status</p>
-                                            <p className="text-primary-700 font-black text-xs md:text-base uppercase">{productsData.technicalInfo.status}</p>
-                                        </div>
-                                        <div className="bg-white p-3 md:p-4 rounded-xl border border-gray-100 shadow-sm text-center">
-                                            <p className="text-[9px] md:text-xs text-gray-500 mb-0.5 md:mb-1 font-bold">Standard</p>
-                                            <p className="text-primary-700 font-black text-xs md:text-base uppercase">{productsData.technicalInfo.standard}</p>
-                                        </div>
+                                {/* Product Image */}
+                                <div className="relative h-52 md:h-60 overflow-hidden bg-slate-100">
+                                    <Image
+                                        src={getAssetPath(product.image)}
+                                        alt={`${product.name} — ${product.tagline}`}
+                                        fill
+                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                    />
+                                    <div className="absolute top-3 right-3 md:top-4 md:right-4">
+                                        <span className="inline-block bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary-800 shadow-sm">
+                                            {product.tagline}
+                                        </span>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    ))}
+
+                                <div className="p-5 md:p-6 flex-1 flex flex-col">
+                                    <h3 className="text-xl md:text-2xl font-extrabold text-primary-900 mb-2 tracking-tight">
+                                        {product.name}
+                                    </h3>
+                                    <p className="text-sm text-slate-600 mb-5 leading-relaxed">
+                                        {product.description}
+                                    </p>
+
+                                    <ul className="space-y-2 mb-6">
+                                        {product.benefits.map((benefit, i) => (
+                                            <li key={i} className="flex items-center gap-2.5 text-xs md:text-sm text-slate-700 font-medium">
+                                                <span
+                                                    className={`w-5 h-5 rounded-full bg-gradient-to-br ${product.color} flex items-center justify-center shrink-0`}
+                                                    aria-hidden="true"
+                                                >
+                                                    <Check size={11} className="text-white" strokeWidth={3} />
+                                                </span>
+                                                <span>{benefit}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    <div className="mt-auto">
+                                        <button
+                                            type="button"
+                                            aria-expanded={isExpanded}
+                                            onClick={() => setExpandedId(isExpanded ? null : product.id)}
+                                            className={`w-full py-3 rounded-xl font-bold text-xs md:text-sm transition-all duration-200 flex items-center justify-center gap-2 min-h-[44px] ${
+                                                isExpanded
+                                                    ? "bg-slate-100 text-slate-800 hover:bg-slate-200"
+                                                    : "bg-primary-700 text-white shadow-sm hover:bg-primary-800"
+                                            }`}
+                                        >
+                                            <span>{isExpanded ? "Tutup Detail" : "Informasi Teknis"}</span>
+                                            <ChevronDown
+                                                size={16}
+                                                className={`transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}
+                                                aria-hidden="true"
+                                            />
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {/* Expandable Technical Info */}
+                                {isExpanded && (
+                                    <div className="p-5 md:p-6 bg-slate-50 border-t border-slate-100">
+                                        <h4 className="font-bold text-primary-900 mb-2 text-xs md:text-sm">
+                                            {productsData.technicalInfo.title}
+                                        </h4>
+                                        <p className="text-slate-600 text-xs md:text-sm leading-relaxed mb-4">
+                                            {productsData.technicalInfo.description}
+                                        </p>
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <div className="bg-white p-3 rounded-xl border border-slate-200/80 text-center">
+                                                <p className="text-xs text-slate-500 font-medium">Status</p>
+                                                <p className="text-primary-800 font-bold text-sm">
+                                                    {productsData.technicalInfo.status}
+                                                </p>
+                                            </div>
+                                            <div className="bg-white p-3 rounded-xl border border-slate-200/80 text-center">
+                                                <p className="text-xs text-slate-500 font-medium">Standar</p>
+                                                <p className="text-primary-800 font-bold text-sm">
+                                                    {productsData.technicalInfo.standard}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </article>
+                        );
+                    })}
                 </div>
             </div>
         </section>

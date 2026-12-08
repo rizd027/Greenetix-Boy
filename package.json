@@ -10,8 +10,8 @@
     "serve": "npx serve@latest out",
     "lint": "next lint"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["greenetix", "ekonomi-sirkular", "limbah-popok", "pupo", "lipobay"],
+  "author": "rizddf",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^25.2.3",

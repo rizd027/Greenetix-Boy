@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { CheckCircle2, Circle, Flag, Lightbulb, Rocket, Target, History, Route, Milestone, Map, MapPin, Compass, Timer, Award, LineChart, Globe, Zap, Leaf, Sprout, Wind, Mountain, Footprints, Hourglass } from "lucide-react";
+import { CheckCircle2, Flag, Lightbulb, Rocket, Target, Route } from "lucide-react";
 
 const milestones = [
     {
@@ -43,54 +42,20 @@ const milestones = [
 
 export default function Timeline() {
     return (
-        <section id="journey" className="min-h-screen flex flex-col justify-center py-12 md:py-24 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900 text-white overflow-hidden relative">
-            {/* Background Decorations */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                {/* Animated Gradient Blobs - Optimized for mobile */}
-                <motion.div
-                    animate={{
-                        scale: [1, 1.1, 1],
-                        opacity: [0.08, 0.15, 0.08],
-                    }}
-                    transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -top-40 -left-20 w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-primary-400/20 rounded-full blur-[60px] md:blur-[120px]"
-                />
-                
-                {/* Large Background Text - static with whileInView opacity */}
-                <div className="absolute top-[20%] left-1/2 -translate-x-1/2 w-full text-center">
-                    <motion.span 
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 0.05 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1 }}
-                        className="text-[120px] md:text-[240px] font-black text-white/5 tracking-[-0.05em] leading-none uppercase select-none"
-                    >
-                        JOURNEY
-                    </motion.span>
-                </div>
-
-                {/* Floating Icons (Hidden on mobile for performance) */}
-                <div className="hidden md:block absolute inset-0 opacity-[0.06]">
-                    <motion.div animate={{ y: [0, -20, 0] }} transition={{ duration: 10, repeat: Infinity }} className="absolute top-[10%] left-[10%]"><History size={120} /></motion.div>
-                    <motion.div animate={{ y: [0, -30, 0] }} transition={{ duration: 12, repeat: Infinity }} className="absolute top-[40%] right-[5%]"><Route size={100} /></motion.div>
-                    <motion.div animate={{ y: [0, -25, 0] }} transition={{ duration: 14, repeat: Infinity }} className="absolute bottom-[20%] left-[15%]"><Globe size={110} /></motion.div>
-                    <motion.div animate={{ y: [0, -15, 0] }} transition={{ duration: 8, repeat: Infinity }} className="absolute bottom-[10%] right-[10%]"><Milestone size={90} /></motion.div>
-                </div>
-            </div>
-
+        <section id="journey" className="py-16 md:py-24 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 text-white overflow-hidden relative">
             {/* Header */}
-            <div className="relative z-10 pt-4 pb-12 md:pt-12 md:pb-20 text-center">
+            <div className="relative z-10 pb-12 md:pb-16 text-center">
                 <div className="container mx-auto px-4 flex flex-col items-center">
-                    <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-primary-100 text-[10px] md:text-sm font-black mb-6 uppercase tracking-[0.2em] shadow-xl">
-                        <Route size={14} className="text-primary-300" />
-                        Our Roadmap
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-primary-100 text-xs md:text-sm font-semibold mb-4">
+                        <Route size={15} className="text-primary-300" aria-hidden="true" />
+                        <span>Peta Jalan</span>
                     </div>
-                    <h2 className="text-3xl md:text-6xl font-black text-white mb-4 uppercase tracking-tight leading-tight">
+                    <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-3 tracking-tight">
                         Perjalanan Kami
                     </h2>
-                    <div className="w-16 h-1.5 bg-primary-400 rounded-full mb-6"></div>
-                    <p className="text-[11px] md:text-xl text-primary-100/80 max-w-2xl mx-auto font-bold uppercase tracking-[0.15em] leading-relaxed">
-                        Dari keresahan menjadi solusi nyata<br className="md:hidden" /> untuk bumi yang lebih hijau.
+                    <div className="w-16 h-1 bg-primary-400 rounded-full mb-4" />
+                    <p className="text-sm md:text-lg text-primary-100/85 max-w-2xl mx-auto leading-relaxed">
+                        Dari keresahan menjadi solusi nyata untuk bumi yang lebih hijau.
                     </p>
                 </div>
             </div>
@@ -112,18 +77,18 @@ export default function Timeline() {
                                             ? 'bg-white/10 border-white/10'
                                             : 'bg-white/5 border-white/5 opacity-50'
                                         }`}>
-                                        <div className="flex items-center gap-3 mb-2 md:mb-4">
-                                            <span className={`px-2.5 py-0.5 md:px-3 md:py-1 rounded-full text-[10px] md:text-xs font-black uppercase tracking-wider ${item.status === 'current'
-                                                ? 'bg-primary-500 text-white animate-pulse'
+                                        <div className="flex items-center gap-3 mb-2 md:mb-3">
+                                            <span className={`px-3 py-1 rounded-full text-xs font-bold ${item.status === 'current'
+                                                ? 'bg-primary-500 text-white'
                                                 : item.status === 'completed'
                                                     ? 'bg-primary-800 text-primary-100'
-                                                    : 'bg-white/10 text-white/40'
+                                                    : 'bg-white/15 text-primary-100/80'
                                                 }`}>
                                                 {item.year}
                                             </span>
                                         </div>
-                                        <h3 className="text-sm md:text-2xl font-black text-white mb-1.5 md:mb-3 uppercase tracking-tight">{item.title}</h3>
-                                        <p className="text-primary-100/80 leading-relaxed text-[11px] md:text-base font-medium">
+                                        <h3 className="text-base md:text-2xl font-bold text-white mb-2 tracking-tight">{item.title}</h3>
+                                        <p className="text-primary-100/90 leading-relaxed text-xs md:text-base">
                                             {item.description}
                                         </p>
                                     </div>
